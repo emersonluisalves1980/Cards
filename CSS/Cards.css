@@ -1,0 +1,59 @@
+:root {
+    --backdrop: hsla(0, 0%, 0%, 0.12);
+    --radius: 14px;
+    --border: 3px;
+    --size: 200;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+article:first-of-type {
+    --outer: 1;
+    --base: 80;
+    --spread: 500;
+}
+
+article:last-of-type {
+    --outer: 1;
+    --base: 220;
+    --spread: 200;
+}
+
+.card {
+    width: 350px;
+    aspect-ratio: 3 / 4;
+    padding: 1rem;
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+    position: relative;
+    box-shadow: 0 1rem 2rem -1rem black;
+    backdrop-filter: blur(5px);
+    background: var(--backdrop);
+}
+
+.inside-content {
+    position: relative;
+    z-index: 2;
+}
+
+.glow-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 1;
+}
+
+[data-glow] > .glow-layer::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: inherit;
+    border: 10px solid rgba(255, 255, 255, 0.15);
+    filter: blur(10px);
+}
